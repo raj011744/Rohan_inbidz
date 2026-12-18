@@ -1,0 +1,4 @@
+# original upload zip (optimised copies live in public/assets)
+/assets */
+.claude/
+.DS_Store
