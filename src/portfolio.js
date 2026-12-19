@@ -10,7 +10,7 @@ export const card = (a) => `<article class="card" style="--a:${ratio(a).toFixed(
     <span class="more"><span>${esc([a.medium, a.dimensions].filter(Boolean).join(', '))}</span>${esc(a.description || '')}<b>View details</b></span></a>
   <button class="link" type="button" data-wa="art:${esc(a.id)}" aria-label="Enquire about ${esc(a.title)}">Enquire</button></article>`;
 
-const soon = (p) => `<article class="card soon" style="--a:1.2"><span class="frame" aria-hidden="true"><img src="${asset(CONFIG.logo.ivory)}" alt=""></span>
+const soon = (p) => `<article class="card soon" style="--a:1.2"><span class="frame" aria-hidden="true"><img src="${asset(CONFIG.logo.mark)}" alt=""></span>
   <span class="kicker">${esc(p.category)}</span><h3>${esc(p.title)}</h3><span>More artwork coming soon</span></article>`;
 
 const grid = (cat) => {
@@ -26,9 +26,9 @@ export function portfolioView(params) {
   const count = (c) => published.filter((a) => inCategory(a, c)).length;
   const tab = (c, label, n) => `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === cat}">${esc(label)}${n ? `<sup>${n}</sup>` : ''}</button>`;
   return {
-    html: `<section class="page portfolio"><header class="head"><h1 tabindex="-1">The Art Collection</h1>
-      <p class="lede">A collection of paintings, murals, sculptural expressions and creative installations.</p></header>
-      <div class="filters" role="group" aria-label="Filter by category">${tab('', 'All Artwork', published.length)}${CATEGORIES.map((c) => tab(c, c, count(c))).join('')}</div>
+    html: `<section class="page portfolio"><header class="head"><h1 tabindex="-1">The Collection</h1>
+      <p class="lede">Portraits, horses and studies from life, alongside moments from his live demonstrations and classes.</p></header>
+      <div class="filters" role="group" aria-label="Filter by category">${tab('', 'All', published.length)}${CATEGORIES.map((c) => tab(c, c, count(c))).join('')}</div>
       <p class="sr" role="status" id="count"></p><div id="grid">${grid(cat)}</div></section>`,
     mount(root) {
       root.querySelector('.filters').addEventListener('click', (e) => {
@@ -55,7 +55,7 @@ export function detailView(id, fromGallery) {
       <div class="info"><span class="kicker">${esc(a.category)}</span><h1 tabindex="-1">${esc(a.title)}</h1>
         ${a.description ? `<p class="lede">${esc(a.description)}</p>` : ''}
         <dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-        <div class="actions"><button class="btn solid" type="button" data-wa="art:${esc(a.id)}">Enquire about this artwork ${icon.right}</button>
+        <div class="actions"><button class="btn solid" type="button" data-wa="art:${esc(a.id)}">${a.moment ? 'Ask about classes' : 'Enquire about this painting'} ${icon.right}</button>
         <a class="btn" href="${fromGallery ? href() : href('portfolio')}" data-back>${icon.left} Back to ${fromGallery ? 'gallery' : 'collection'}</a></div>
         <nav class="siblings" aria-label="More artworks"><a href="${href('portfolio', near(-1).id)}">Previous<b>${esc(near(-1).title)}</b></a>
           <a href="${href('portfolio', near(1).id)}">Next<b>${esc(near(1).title)}</b></a></nav></div>

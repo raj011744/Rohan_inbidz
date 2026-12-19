@@ -10,7 +10,8 @@ for (const [k, v] of Object.entries(CONFIG.colors)) document.documentElement.sty
 
 const NAV = [['', 'Gallery'], ['portfolio', 'Portfolio'], ['services', 'Services'], ['about', 'About'], ['contact', 'Contact']];
 const links = () => NAV.map(([r, l]) => `<a href="${href(r)}" data-route="${r}">${l}</a>`).join('');
-const socials = `<a class="round" href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">${icon.instagram}</a>
+const socials = `<a class="round" href="${esc(CONFIG.youtube)}" target="_blank" rel="noopener" aria-label="YouTube">${icon.youtube}</a>
+  <a class="round" href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">${icon.instagram}</a>
   <button class="round" type="button" data-wa="general" aria-label="WhatsApp">${icon.whatsapp}</button>`;
 
 document.body.insertAdjacentHTML('afterbegin', `
@@ -21,21 +22,22 @@ document.body.insertAdjacentHTML('afterbegin', `
   <button class="round burger" type="button" aria-label="Open menu" aria-haspopup="dialog">${icon.menu}</button></div></header>
 <div id="hud" hidden>
   <div class="loading" role="status">Hanging the works</div>
-  <section class="intro"><p class="kicker">Rohan Sharma presents</p><h1>Art beyond<br>boundaries.</h1>
-    <p>Paintings, murals, sculptures and dimensional artworks, created to transform spaces and inspire experiences.</p>
-    <div class="actions"><button class="btn solid" type="button" data-enter>Enter the gallery ${icon.right}</button><button class="btn" type="button" data-wa="general">${icon.whatsapp} WhatsApp Rohan</button></div>
+  <section class="intro"><p class="kicker">${esc(CONFIG.artist)} presents</p><p class="script">pencilwala</p><h1>Anyone<br>can draw.</h1>
+    <p>Portraits, horses and live demonstrations by an artist and teacher who has spent over 15 years making drawing simple.</p>
+    <div class="actions"><button class="btn solid" type="button" data-enter>Enter the gallery ${icon.right}</button><button class="btn" type="button" data-wa="general">${icon.whatsapp} WhatsApp Krishan Sir</button></div>
     <p class="tip">Scroll or drag to explore. Click an artwork to look closer.</p></section>
   <div class="arrows"><button class="round" type="button" data-step="-1" aria-label="Previous artwork">${icon.left}</button><button class="round" type="button" data-step="1" aria-label="Next artwork">${icon.right}</button></div>
   <p class="guide"><span>Scroll or drag to walk</span><span>Click an artwork to look closer</span></p>
-  <section class="title"><p class="kicker">A world of creative possibilities</p><h2>Rohan Sharma Arts</h2><a class="link" href="${href('portfolio')}">Explore the collection ${icon.right}</a></section>
+  <section class="title"><p class="kicker">Artist · Sketching expert · Art educator</p><h2>${esc(CONFIG.artist)}</h2><a class="link" href="${href('portfolio')}">Explore the collection ${icon.right}</a></section>
   <section class="focus" aria-live="polite"></section>
 </div>
 <main id="view" tabindex="-1"></main>
 <div class="toggle" role="group" aria-label="View"><a href="${href()}" data-route="">Gallery</a><a href="${href('portfolio')}" data-route="portfolio">List</a></div>
 <footer class="foot"><div>${brand()}<p>${esc(CONFIG.tagline)}</p>${partnerBadge()}</div><nav aria-label="Footer">${links()}</nav>
-  <div><p>${esc(CONFIG.location)}<br>${esc(CONFIG.serviceArea)}</p><a class="btn" href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">${icon.instagram} Follow on Instagram</a>
+  <div><p>${esc(CONFIG.location)}<br>${esc(CONFIG.serviceArea)}</p><a class="btn" href="${esc(CONFIG.youtube)}" target="_blank" rel="noopener">${icon.youtube} Watch on YouTube</a>
+  <a class="btn" href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">${icon.instagram} Follow on Instagram</a>
   <button class="btn" type="button" data-wa="general">${icon.whatsapp} Message on WhatsApp</button></div></footer>
-<button class="float" type="button" data-wa="general" aria-label="Message Rohan on WhatsApp">${icon.whatsapp}</button>
+<button class="float" type="button" data-wa="general" aria-label="Message Krishan Kundara on WhatsApp">${icon.whatsapp}</button>
 <dialog id="menu" aria-label="Menu"><button class="round" type="button" data-close aria-label="Close menu">${icon.close}</button><nav aria-label="Mobile">${links()}</nav>
   <button class="btn solid" type="button" data-wa="general">${icon.whatsapp} Chat on WhatsApp</button><div class="tools">${socials}</div></dialog>
 ${pendingHTML()}`);

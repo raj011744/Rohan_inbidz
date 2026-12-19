@@ -1,4 +1,4 @@
-# Rohan Sharma Arts
+# Pencilwala: K. Krishan Kundara
 
 A static website with no build step: a curved 3D gallery, portfolio, services, about, contact and WhatsApp contact throughout. There is no form: every button opens a prepared WhatsApp message.
 
@@ -12,10 +12,10 @@ Open http://localhost:4173. Opening `index.html` by double-click does not work, 
 
 ## Before launch
 
-1. In `data/config.js` set `whatsapp` (country code + number) and `domain`.
+1. In `data/config.js` set `domain` (WhatsApp, YouTube and Instagram are already set).
 2. Run `node tools/build-pages.mjs` to write the domain into the pages, `sitemap.xml` and `robots.txt`.
 3. Run `node tools/check.mjs`.
-4. Confirm the artwork titles and fill in mediums, materials and dimensions in `data/artworks.js`.
+4. Confirm the artwork titles and fill in mediums and dimensions in `data/artworks.js`.
 5. Upload everything except `assets ` (the original ZIP), `tools`, `.claude` and this file to any static host.
 
 Until `whatsapp` is set, the WhatsApp buttons show the prepared message with Copy and Instagram options.
@@ -27,7 +27,7 @@ Until `whatsapp` is set, the WhatsApp buttons show the prepared message with Cop
 
 ```js
 {
-  id: 'river-at-dusk', title: 'River at Dusk', category: 'Canvas Paintings',
+  id: 'river-at-dusk', title: 'River at Dusk', category: 'Paintings',
   image: 'public/assets/paintings/river-at-dusk.jpg',
   medium: 'Acrylic', description: 'One or two sentences.', alt: 'What the photo shows',
   featured: false, published: true,
@@ -36,7 +36,7 @@ Until `whatsapp` is set, the WhatsApp buttons show the prepared message with Cop
 
 3. Run `node tools/check.mjs`, then `node tools/build-pages.mjs` to refresh the sitemap.
 
-It then appears in the 3D gallery, portfolio, filters and service examples. `category` must be one of `CATEGORIES`. The corridor gets longer as works are added. Optional fields are listed at the top of `data/artworks.js`.
+Paintings hang on the outer wall. Photos of classes and demonstrations (`moment: true`, category `Live Demonstrations` or `Classes & Workshops`) hang on the inner wall. It then appears in the 3D gallery, portfolio, filters and service examples. `category` must be one of `CATEGORIES`. The corridor gets longer as works are added. Optional fields are listed at the top of `data/artworks.js`.
 
 Entries with `published: false` stay hidden. Set `showPlaceholders: true` in the config to show them as "More artwork coming soon".
 

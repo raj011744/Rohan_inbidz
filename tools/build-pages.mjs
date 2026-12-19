@@ -9,14 +9,14 @@ import { SERVICES } from '../data/services.js';
 const root = new URL('..', import.meta.url);
 const domain = CONFIG.domain.replace(/\/+$/, '');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const FONTS = 'https://fonts.googleapis.com/css2?family=DM+Mono&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Oswald:wght@400;500&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=DM+Mono&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Oswald:wght@400;500&family=Caveat:wght@700&display=swap';
 
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Person', '@id': '#artist', name: CONFIG.artist, jobTitle: 'Artist', sameAs: [CONFIG.instagram],
+    { '@type': 'Person', '@id': '#artist', name: CONFIG.artist, alternateName: CONFIG.studio, jobTitle: 'Visual artist and art educator', sameAs: [CONFIG.instagram, CONFIG.youtube],
       homeLocation: { '@type': 'Place', name: CONFIG.location }, worksFor: { '@id': '#studio' } },
-    { '@type': 'Organization', '@id': '#studio', name: CONFIG.studio, slogan: CONFIG.tagline, sameAs: [CONFIG.instagram], founder: { '@id': '#artist' },
+    { '@type': 'Organization', '@id': '#studio', name: CONFIG.studio, slogan: CONFIG.tagline, sameAs: [CONFIG.youtube, CONFIG.instagram], founder: { '@id': '#artist' },
       ...(domain && { url: `${domain}/`, logo: `${domain}/${CONFIG.logo.favicon}` }),
       areaServed: { '@type': 'Country', name: 'India' },
       makesOffer: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.summary } })) },
@@ -40,9 +40,9 @@ for (const [name, p] of Object.entries(PAGES)) {
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.description)}">
 <meta property="og:image" content="${social}">
-<meta property="og:image:alt" content="Goddess of the Sea, a wall mural by ${esc(CONFIG.artist)}">
+<meta property="og:image:alt" content="${esc(CONFIG.artist)} painting a portrait live, with the Pencilwala logo">
 <meta name="twitter:card" content="summary_large_image">
-${url ? `<meta property="og:url" content="${url}">\n<link rel="canonical" href="${url}">\n` : ''}<link rel="icon" href="${up}${CONFIG.logo.favicon}" type="image/svg+xml">
+${url ? `<meta property="og:url" content="${url}">\n<link rel="canonical" href="${url}">\n` : ''}<link rel="icon" href="${up}${CONFIG.logo.favicon}" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">

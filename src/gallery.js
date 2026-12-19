@@ -75,14 +75,14 @@ export async function createGallery({ canvas, works, onFocus, onOpen, onWalk, on
   };
   const wallTex = canvasTexture(T, 512, 1024, (g, w, h) => {
     const v = g.createLinearGradient(0, 0, 0, h);
-    v.addColorStop(0, '#2a2523'); v.addColorStop(0.12, '#4a413b'); v.addColorStop(0.5, '#423b37');
-    v.addColorStop(0.9, '#2d2826'); v.addColorStop(1, '#1d1a1a');
+    v.addColorStop(0, '#252324'); v.addColorStop(0.12, '#46423f'); v.addColorStop(0.5, '#3d3a39');
+    v.addColorStop(0.9, '#292727'); v.addColorStop(1, '#1a1919');
     g.fillStyle = v; g.fillRect(0, 0, w, h);
     noise(g, w, h, 26000, 0.045);
     g.fillStyle = 'rgba(0,0,0,.42)'; g.fillRect(0, 0, 2, h);           // panel joint
     g.fillStyle = 'rgba(255,235,215,.05)'; g.fillRect(2, 0, 1.5, h);
     g.fillStyle = '#131111'; g.fillRect(0, h * 0.972, w, h);          // skirting
-    g.fillStyle = 'rgba(184,137,85,.5)'; g.fillRect(0, h * 0.969, w, 2);
+    g.fillStyle = 'rgba(221,31,38,.55)'; g.fillRect(0, h * 0.969, w, 2);
   });
   wallTex.wrapS = T.RepeatWrapping;
   const wall = (R, side) => {
@@ -97,10 +97,10 @@ export async function createGallery({ canvas, works, onFocus, onOpen, onWalk, on
     m.rotation.x = up ? -Math.PI / 2 : Math.PI / 2; m.position.y = y; return m;
   };
   world.add(ring(Ri, Ro, HEIGHT, new T.MeshBasicMaterial({ color: '#1b1818' })));
-  const slot = new T.MeshBasicMaterial({ color: '#ffdcb4', fog: false });
+  const slot = new T.MeshBasicMaterial({ color: '#fff0e0', fog: false });
   for (const r of [Ri + 0.55, Ro - 0.55]) world.add(ring(r - 0.025, r + 0.025, HEIGHT - 0.2, slot));
   const beams = Math.round((TAU * Rc) / 2.2);
-  const beam = new T.InstancedMesh(new T.BoxGeometry(Ro - Ri, 0.17, 0.2), new T.MeshBasicMaterial({ color: '#2c2624' }), beams);
+  const beam = new T.InstancedMesh(new T.BoxGeometry(Ro - Ri, 0.17, 0.2), new T.MeshBasicMaterial({ color: '#262324' }), beams);
   const M = new T.Matrix4(), Q = new T.Quaternion(), Y = new T.Vector3(0, 1, 0), ONE = new T.Vector3(1, 1, 1);
   for (let i = 0; i < beams; i++) {
     const a = (i / beams) * TAU;
@@ -131,8 +131,8 @@ export async function createGallery({ canvas, works, onFocus, onOpen, onWalk, on
     const m = new T.MeshBasicMaterial({ map, color, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide });
     lights.push([m, opacity]); return m;
   };
-  const warm = lightMat(glowTex, '#c98f5c', 0.62), violet = lightMat(glowTex, '#6a4bd0', 0.55);
-  const poolWarm = lightMat(softTex, '#a06c42', 0.34), poolViolet = lightMat(softTex, '#5238ac', 0.36);
+  const warm = lightMat(glowTex, '#cfa47c', 0.6), red = lightMat(glowTex, '#c4242a', 0.5);
+  const poolWarm = lightMat(softTex, '#9c7352', 0.32), poolRed = lightMat(softTex, '#8e1d22', 0.34);
   const shadowMat = new T.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.6, depthWrite: false, side: T.DoubleSide });
 
   // Piece of cylinder hugging a wall. Cylinder angle t maps to ring angle PI/2 - t.
@@ -146,8 +146,8 @@ export async function createGallery({ canvas, works, onFocus, onOpen, onWalk, on
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
   const box = new T.BoxGeometry(1, 1, 1), plane = new T.PlaneGeometry(1, 1);
   const frameMats = {
-    bronze: new T.MeshBasicMaterial({ color: '#6d5136' }), dark: new T.MeshBasicMaterial({ color: '#100e0e' }),
-    mat: new T.MeshBasicMaterial({ color: '#d9d1c4' }), lamp: new T.MeshBasicMaterial({ color: '#8a6844' }),
+    bronze: new T.MeshBasicMaterial({ color: '#16141a' }), dark: new T.MeshBasicMaterial({ color: '#0d0c0c' }),
+    mat: new T.MeshBasicMaterial({ color: '#efebe4' }), lamp: new T.MeshBasicMaterial({ color: '#2b2829' }),
   };
   const targets = [...walls];
 
@@ -159,14 +159,14 @@ export async function createGallery({ canvas, works, onFocus, onOpen, onWalk, on
       if (line && g.measureText(`${line} ${word}`).width > 440) { g.fillText(line, 34, y); y += 52; line = word; } else line = line ? `${line} ${word}` : word;
     }
     g.fillText(line, 34, y);
-    g.fillStyle = '#b05a2b'; g.fillRect(34, y + 26, 46, 4);
+    g.fillStyle = '#dd1f26'; g.fillRect(34, y + 26, 46, 4);
     g.fillStyle = '#5d5651'; g.font = '400 24px "DM Mono", monospace'; g.fillText(w.category, 34, y + 74);
   });
 
   items.forEach((it, idx) => {
     const { work, inner } = it, R = inner ? Ri : Ro, phi = -it.s, sign = inner ? 1 : -1;
     const g = it.group = new T.Group();
-    const neon = /neon|installation/i.test(work.category), mural = work.category === 'Wall Murals';
+    const neon = !!work.moment, mural = !!work.moment;
     const portrait = work.category === 'Portraits';
     const border = mural ? 0.02 : portrait ? 0.2 : 0.075;
     const sag = ((it.w + border * 2) ** 2) / (8 * R);
@@ -196,13 +196,13 @@ export async function createGallery({ canvas, works, onFocus, onOpen, onWalk, on
     g.add(body);
 
     const skin = (n) => R + sign * n;
-    g.add(patch(skin(0.012), phi, it.w + 3, HEIGHT / 2, HEIGHT - 0.3, neon ? violet : warm, 2));
+    g.add(patch(skin(0.012), phi, it.w + 3, HEIGHT / 2, HEIGHT - 0.3, neon ? red : warm, 2));
     g.add(patch(skin(0.02), phi, it.w + border * 2 + 0.75, it.y - 0.12, it.h + border * 2 + 0.75, shadowMat, 3));
     const label = new T.MeshBasicMaterial({ map: labelTexture(work), side: T.DoubleSide, color: '#c9c0b5' });
     if (!inner) { label.map.wrapS = T.RepeatWrapping; label.map.repeat.x = -1; label.map.offset.x = 1; }
     const side = (it.w / 2 + border + 0.5) / R;
     g.add(patch(skin(0.03), phi + side, 0.5, 1.28, 0.29, label, 0));
-    const pool = new T.Mesh(plane, neon ? poolViolet : poolWarm);
+    const pool = new T.Mesh(plane, neon ? poolRed : poolWarm);
     pool.rotation.set(-Math.PI / 2, 0, Math.atan2(it.normal.x, it.normal.z)); pool.scale.set(it.w + 1.8, 3.4, 1);
     pool.position.set(Math.cos(phi) * (R + sign * 1.3), 0.012, Math.sin(phi) * (R + sign * 1.3)); pool.renderOrder = 6;
     g.add(pool);
@@ -210,7 +210,7 @@ export async function createGallery({ canvas, works, onFocus, onOpen, onWalk, on
   });
 
   // Vinyl lettering fills long gaps on the inner wall so no artwork is ever repeated.
-  const lettering = [CONFIG.studio, ...CONFIG.tagline.split('. '), ...CONFIG.altTagline.split('. ')].map((t) => t.replace(/\.$/, ''));
+  const lettering = CONFIG.gallery.lettering || [CONFIG.studio];
   items.filter((i) => i.inner && i.gap > 5).forEach((it, i) => {
     const tex = canvasTexture(T, 1024, 320, (g) => {
       g.fillStyle = C.ink; g.textAlign = 'center'; g.font = '500 92px Oswald, sans-serif';

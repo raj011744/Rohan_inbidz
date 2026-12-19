@@ -4,11 +4,13 @@ import { esc, icon } from './ui.js';
 export const number = () => CONFIG.whatsapp.replace(/\D/g, '');
 export const waUrl = (text, to = number()) => `https://wa.me/${to}?text=${encodeURIComponent(text)}`;
 
-const HELLO = `Hello ${CONFIG.artist.split(' ')[0]}!\n`;
+const HELLO = `Hello ${CONFIG.firstName}!\n`;
 export const messages = {
-  general: () => `${HELLO}I discovered ${CONFIG.studio} and would like to discuss a custom art project.\nPlease share the next steps.\nThank you!`,
-  artwork: (a) => `${HELLO}I discovered ${CONFIG.studio} and would like to enquire about this artwork.\nArtwork: ${a.title}\nCategory: ${a.category}\nPlease share more details.\nThank you!`,
-  service: (s) => `${HELLO}I discovered ${CONFIG.studio} and would like to discuss a project.\nService: ${s.title}\nPlease share the next steps and quotation.\nThank you!`,
+  general: () => `${HELLO}I found you on the ${CONFIG.studio} website and would like to know more about your art classes and work.\nPlease share the details.\nThank you!`,
+  artwork: (a) => a.moment
+    ? `${HELLO}I saw “${a.title}” on the ${CONFIG.studio} website and would like to know about your ${a.category.toLowerCase()}.\nPlease share the details.\nThank you!`
+    : `${HELLO}I found you on the ${CONFIG.studio} website and would like to enquire about this painting.\nArtwork: ${a.title}\nCategory: ${a.category}\nPlease share more details.\nThank you!`,
+  service: (s) => `${HELLO}I found you on the ${CONFIG.studio} website and would like to know more about:\n${s.title}\nPlease share the details.\nThank you!`,
 };
 
 // Opens the chat. Until a number is configured, shows the message to copy instead.
@@ -28,7 +30,7 @@ export function openWhatsApp(text) {
 export const pendingHTML = () => `
 <dialog id="wa-pending" class="modal" aria-labelledby="wa-title">
   <header><h2 id="wa-title">Your message is ready</h2><button type="button" class="round" data-close aria-label="Close">${icon.close}</button></header>
-  <p>The studio’s WhatsApp number is being set up. For now, copy this message and send it to Rohan on Instagram. Nothing has been sent yet.</p>
+  <p>The WhatsApp number is being set up. For now, copy this message and send it on Instagram. Nothing has been sent yet.</p>
   <textarea readonly rows="7" aria-label="Prepared message"></textarea>
   <div class="actions"><button type="button" class="btn solid" data-copy>Copy message</button>
     <a class="btn" href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">${icon.instagram} Open Instagram</a></div>

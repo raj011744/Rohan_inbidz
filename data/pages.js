@@ -1,23 +1,23 @@
 // Titles and descriptions, used by the router and by tools/build-pages.mjs.
 export const PAGES = {
   '': {
-    title: 'Rohan Sharma Arts | Artist in Delhi, Murals, Paintings & Sculpture',
-    description: 'Walk through a 3D gallery of work by Rohan Sharma, an artist in Delhi creating custom canvas paintings, wall murals, neon artwork, 3D relief and sculpture across India.',
+    title: 'K. Krishan Kundara (Pencilwala) | Artist & Art Teacher, Jaipur',
+    description: 'Walk through a 3D gallery of portraits, horses and live demonstrations by K. Krishan Kundara, the artist and art teacher known as Pencilwala.',
   },
   portfolio: {
-    title: 'The Art Collection | Rohan Sharma Arts',
-    description: 'Browse paintings, portraits, wall murals, neon artwork, 3D relief and sculpture by Delhi artist Rohan Sharma.',
+    title: 'Paintings & Demonstrations | Pencilwala, K. Krishan Kundara',
+    description: 'Portraits, horse paintings, still life and figure studies, plus live demonstrations and art classes by K. Krishan Kundara.',
   },
   services: {
-    title: 'Services: Custom Paintings, Wall Murals, Relief & Sculpture | Rohan Sharma Arts',
-    description: 'Custom canvas paintings, wall murals, neon and fluorescent art, 3D relief artwork, POP, fibre and thermocol sculptures, and art installations, made to order across India.',
+    title: 'Art Classes, BFA Preparation & Live Demonstrations | Pencilwala',
+    description: 'Sketching, portrait and figure drawing classes, BFA and BVA preparation, live painting demonstrations and free YouTube lessons from K. Krishan Kundara.',
   },
   about: {
-    title: 'About the Artist | Rohan Sharma Arts',
-    description: 'Rohan Sharma is a professional artist based in Delhi, India, working in oil, acrylic, neon, POP, fibre and thermocol.',
+    title: 'About K. Krishan Kundara | Pencilwala',
+    description: 'K. Krishan Kundara, popularly known as Pencilwala, is an Indian visual artist, sketching expert and art educator with over 15 years of teaching experience.',
   },
   contact: {
-    title: 'Contact & Project Enquiries | Rohan Sharma Arts',
-    description: 'Discuss a custom painting, wall mural, relief or sculpture with Rohan Sharma, an artist based in Delhi and working across India.',
+    title: 'Contact on WhatsApp | Pencilwala, K. Krishan Kundara',
+    description: 'Message K. Krishan Kundara on WhatsApp about art classes, demonstrations, workshops or a painting.',
   },
 };
